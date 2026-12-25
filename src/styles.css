@@ -1,0 +1,315 @@
+/* offprints. Override any --ps-* variable on .ps-root to restyle. */
+
+.ps-root {
+  --ps-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ps-text: hsl(0 0% 8%);
+  --ps-text-muted: hsl(0 0% 40%);
+  --ps-ink: hsl(0 0% 8%);
+  --ps-ink-light: hsl(0 0% 25%);
+  --ps-ink-faded: hsl(0 0% 50%);
+  --ps-paper: hsl(45 30% 96%);
+  --ps-accent: hsl(4 62% 48%);
+  --ps-highlight: hsl(45 45% 85%);
+  --ps-case: hsl(212 20% 36%);
+  --ps-case-edge: hsl(212 24% 22%);
+  --ps-pleat: hsl(45 30% 96%);
+  --ps-pleat-fold: hsl(40 15% 80%);
+  --ps-pleat-edge: hsl(0 0% 50%);
+  --ps-key: hsl(40 10% 94%);
+  --ps-key-shadow: hsl(40 15% 80%);
+  --ps-tint-1: hsl(15 32% 87%);
+  --ps-tint-2: hsl(45 45% 85%);
+  --ps-tint-3: hsl(80 22% 85%);
+  --ps-tint-4: hsl(210 26% 87%);
+  --ps-tint-5: hsl(320 16% 88%);
+  --ps-tint-6: hsl(165 20% 85%);
+
+  container-type: inline-size;
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ps-root[data-ps-theme="dark"] {
+  --ps-text: hsl(40 20% 92%);
+  --ps-text-muted: hsl(40 10% 60%);
+  --ps-ink: hsl(40 20% 92%);
+  --ps-ink-light: hsl(40 15% 75%);
+  --ps-ink-faded: hsl(40 10% 50%);
+  --ps-paper: hsl(0 0% 10%);
+  --ps-accent: hsl(6 70% 64%);
+  --ps-highlight: hsl(45 30% 22%);
+  --ps-case: hsl(212 18% 34%);
+  --ps-case-edge: hsl(212 16% 52%);
+  --ps-pleat: hsl(40 8% 34%);
+  --ps-pleat-fold: hsl(40 8% 22%);
+  --ps-pleat-edge: hsl(40 8% 46%);
+  --ps-key: hsl(0 0% 12%);
+  --ps-key-shadow: hsl(0 0% 24%);
+  --ps-tint-1: hsl(15 28% 16%);
+  --ps-tint-2: hsl(45 30% 15%);
+  --ps-tint-3: hsl(80 18% 14%);
+  --ps-tint-4: hsl(210 24% 17%);
+  --ps-tint-5: hsl(320 14% 16%);
+  --ps-tint-6: hsl(165 18% 14%);
+}
+
+/* The same values again: CSS cannot share a block between a selector and a media query */
+@media (prefers-color-scheme: dark) {
+  .ps-root[data-ps-theme="auto"] {
+    --ps-text: hsl(40 20% 92%);
+    --ps-text-muted: hsl(40 10% 60%);
+    --ps-ink: hsl(40 20% 92%);
+    --ps-ink-light: hsl(40 15% 75%);
+    --ps-ink-faded: hsl(40 10% 50%);
+    --ps-paper: hsl(0 0% 10%);
+    --ps-accent: hsl(6 70% 64%);
+    --ps-highlight: hsl(45 30% 22%);
+    --ps-case: hsl(212 18% 34%);
+    --ps-case-edge: hsl(212 16% 52%);
+    --ps-pleat: hsl(40 8% 34%);
+    --ps-pleat-fold: hsl(40 8% 22%);
+    --ps-pleat-edge: hsl(40 8% 46%);
+    --ps-key: hsl(0 0% 12%);
+    --ps-key-shadow: hsl(0 0% 24%);
+    --ps-tint-1: hsl(15 28% 16%);
+    --ps-tint-2: hsl(45 30% 15%);
+    --ps-tint-3: hsl(80 18% 14%);
+    --ps-tint-4: hsl(210 24% 17%);
+    --ps-tint-5: hsl(320 14% 16%);
+    --ps-tint-6: hsl(165 18% 14%);
+  }
+}
+
+.ps-root *,
+.ps-root *::before,
+.ps-root *::after { box-sizing: border-box; }
+.ps-root p,
+.ps-root ol { margin: 0; padding: 0; }
+.ps-root ol { list-style: none; }
+.ps-root button {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-root button:focus-visible,
+.ps-root a:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
+
+.ps-message { padding: 3rem 1rem; text-align: center; color: var(--ps-text-muted); }
+.ps-icon { flex: none; width: 1.15em; height: 1.15em; }
+
+/* ---- Layout ---- */
+.ps-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; outline: none; }
+.ps-stage { min-width: 0; align-self: start; }
+@container (min-width: 800px) {
+  .ps-with-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ps-with-list .ps-stage { position: sticky; top: 2rem; }
+}
+
+/* ---- Shared by both scenes ---- */
+.ps-scene-wrap { user-select: none; -webkit-user-select: none; }
+.ps-root .ps-sheet { position: absolute; display: block; }
+.ps-tab {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--ps-ink-light);
+  color: var(--ps-ink);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ps-tab > span { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Pile ---- */
+.ps-pile-wrap { margin-top: 48px; }
+.ps-pile-scene {
+  position: relative;
+  left: 50%;
+  transform-origin: top left;
+  perspective: 1600px;
+  perspective-origin: 230px 156px;
+}
+.ps-pile {
+  position: absolute;
+  left: 265px;
+  top: 196px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-28deg);
+}
+.ps-pile-shadow { position: absolute; background: rgb(0 0 0 / 0.15); filter: blur(16px); }
+.ps-root .ps-pile-sheet {
+  box-shadow: inset 0 0 0 1px var(--ps-ink-light);
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ps-root .ps-pile-sheet[aria-current] { box-shadow: inset 0 0 0 1.75px var(--ps-ink); }
+/* Dividers inside the pile only half slide out, so their label is set smaller */
+.ps-pile-label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 92px;
+  color: var(--ps-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.ps-pile-label-top { left: 20px; top: 24px; width: 160px; font-size: 20px; }
+.ps-tab-bottom { top: 100%; height: 28px; max-width: 90px; padding: 0 8px; border-top: 0; border-radius: 0 0 6px 6px; font-size: 11px; }
+.ps-pile-print { position: absolute; inset: 16px; display: block; overflow: hidden; }
+/* Narrow title so it stays readable on the part that slides out */
+.ps-pile-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  width: 86px;
+  color: var(--ps-ink);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.ps-pile-lines {
+  display: block;
+  height: 100%;
+  margin-top: 12px;
+  opacity: 0.4;
+  background: repeating-linear-gradient(var(--ps-ink-faded) 0 2px, transparent 2px 8px);
+}
+
+@keyframes ps-fall {
+  0% {
+    opacity: 0;
+    translate: var(--ps-fall-x) 0 300px;
+    rotate: var(--ps-fall-turn);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  30% { opacity: 1; }
+  75% { translate: 0 0 0; rotate: 0deg; animation-timing-function: ease-out; }
+  87% { translate: 0 0 5px; animation-timing-function: ease-in; }
+  100% { opacity: 1; translate: 0 0 0; rotate: 0deg; }
+}
+
+/* ---- Fan ---- */
+.ps-fan-wrap { overflow-x: clip; }
+.ps-fan-scene { position: relative; margin: 0 auto; transform-origin: top left; perspective: 1100px; }
+.ps-fan-shadow {
+  position: absolute;
+  left: 90px;
+  right: 90px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.3);
+  filter: blur(24px);
+}
+.ps-pivot { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transition: transform 500ms ease-out; }
+.ps-gusset { pointer-events: none; }
+.ps-gusset > div { position: absolute; }
+.ps-cover { position: absolute; transform-origin: 50% 100%; border-radius: 6px 6px 0 0; pointer-events: none; }
+.ps-root .ps-fan-sheet {
+  border-radius: 2px 2px 0 0;
+  box-shadow: inset 0 0 0 2px var(--ps-ink-light);
+  transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ps-root .ps-fan-sheet[aria-current] { box-shadow: inset 0 0 0 2.5px var(--ps-accent); }
+.ps-tab-top { bottom: 100%; height: 24px; max-width: 76px; padding: 0 8px; border-bottom: 0; border-radius: 6px 6px 0 0; font-size: 10px; }
+.ps-fan-print {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  height: 21px;
+  opacity: 0.7;
+  background:
+    linear-gradient(var(--ps-ink-faded) 0 0) 0 0 / 60% 5px no-repeat,
+    linear-gradient(var(--ps-ink-faded) 0 0) 0 11px / 80% 2px no-repeat,
+    linear-gradient(var(--ps-ink-faded) 0 0) 0 19px / 40% 2px no-repeat;
+}
+.ps-shade { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---- The sheet that was pulled out ---- */
+.ps-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 152px;
+  margin-top: 8px;
+  padding: 20px;
+  border: 1px solid var(--ps-ink-faded);
+  border-radius: 2px;
+  background: var(--ps-paper);
+  color: var(--ps-ink);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  animation: ps-in 0.5s ease-out;
+}
+.ps-card-divider { justify-content: space-between; }
+@keyframes ps-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.ps-sheet-heading { font-size: 22px; font-weight: 500; line-height: 1.25; }
+.ps-sheet-subtitle { font-size: 12px; color: var(--ps-ink-light); }
+.ps-root .ps-sheet-subtitle { margin-top: 6px; }
+.ps-sheet-count { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ps-ink-light); }
+.ps-sheet-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ps-sheet-section { font-size: 12px; color: var(--ps-ink-light); }
+.ps-note {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 8px;
+  background: var(--ps-tint-2);
+  font-size: 11px;
+  font-style: italic;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.ps-sheet-title { font-size: 16px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.ps-root .ps-sheet-title { margin-top: 10px; }
+.ps-root a.ps-highlight { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ps-highlight {
+  background: linear-gradient(100deg, transparent 0.2em, var(--ps-highlight) 0.4em, var(--ps-highlight) calc(100% - 0.4em), transparent calc(100% - 0.2em)) 0 85% / 100% 55% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---- Controls ---- */
+.ps-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
+.ps-position { min-width: 80px; text-align: center; font-size: 12px; color: var(--ps-text-muted); }
+.ps-root .ps-key {
+  display: inline-flex;
+  padding: 9px 16px;
+  border: 1px solid var(--ps-key-shadow);
+  border-radius: 2px;
+  background: var(--ps-key);
+  box-shadow: 0 2px 0 var(--ps-key-shadow);
+  transition: transform 75ms ease-out, box-shadow 75ms ease-out;
+}
+.ps-root .ps-key:hover { transform: translateY(1px); box-shadow: 0 1px 0 var(--ps-key-shadow); }
+.ps-root .ps-key:active { transform: translateY(2px); box-shadow: none; }
+
+/* ---- List ---- */
+.ps-list { display: grid; align-content: start; gap: 2.5rem; min-width: 0; }
+.ps-root .ps-list-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-weight: 600; }
+.ps-swatch { flex: none; width: 12px; height: 20px; border: 1px solid var(--ps-ink-light); border-radius: 0 2px 2px 0; }
+.ps-root .ps-list-item { display: flex; gap: 12px; width: 100%; padding: 3px 0; color: var(--ps-text-muted); overflow-wrap: anywhere; }
+.ps-root .ps-list-item:hover,
+.ps-root .ps-list-item[aria-current] { color: var(--ps-text); }
+.ps-list-number { flex: none; min-width: 24px; }
+.ps-list-number .ps-icon { color: var(--ps-accent); vertical-align: -0.2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-root .ps-sheet,
+  .ps-card { animation: none !important; }
+  .ps-root .ps-sheet,
+  .ps-pivot { transition: none; }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "label": "Distributed Systems",
+    "tab": "Dist Sys",
+    "subtitle": "Fall 2025",
+    "papers": [
+      { "title": "The Google File System", "note": "Sep 11, 2025", "url": "https://doi.org/10.1145/945445.945450" },
+      { "title": "MapReduce: Simplified Data Processing on Large Clusters", "note": "Nov 20, 2025" },
+      { "title": "Dynamo: Amazon's Highly Available Key-value Store", "note": "Oct 11, 2025" },
+      { "title": "Kafka: A Distributed Messaging System for Log Processing", "note": "Nov 14, 2025" },
+      { "title": "Spanner: Google's Globally-Distributed Database", "note": "Nov 8, 2025" }
+    ]
+  },
+  {
+    "label": "Machine Learning",
+    "tab": "ML",
+    "papers": [
+      { "title": "Attention Is All You Need", "note": "Reread twice", "url": "https://arxiv.org/abs/1706.03762" },
+      { "title": "On the Opportunities and Risks of Foundation Models" },
+      { "title": "Fairness in Machine Learning: A Survey" }
+    ]
+  }
+]

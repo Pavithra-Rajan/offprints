@@ -1,0 +1,9 @@
+# package.json "files" already limits the package to dist/. This is a backup.
+src
+test
+example
+node_modules
+*.config.ts
+tsconfig.json
+*.tgz
+.env*
